@@ -4,7 +4,7 @@ FROM php:8.3-fpm
 # Установка системных пакетов
 RUN apt-get update && apt-get install -y \
     git curl libpq-dev zip unzip libonig-dev libxml2-dev \
-    && docker-php-ext-install pdo pdo_pgsql mbstring tokenizer xml
+    && docker-php-ext-install pdo pdo_pgsql mbstring xml
 
 # Установка Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
